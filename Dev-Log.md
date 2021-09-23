@@ -18,7 +18,9 @@ import { makeDatasource } from './vscroll';
 const Datasource = makeDatasource();
 ```
 
-Along with `debug` setting there are also `immediateLog`, `logTime` and `logProcessRun` development settings, which are described in [the source code](https://github.com/dhilt/vscroll/blob/v1.3.2/src/classes/settings.ts#L22-L52). Below is an example of the simplest initialization log.
+Along with `debug` setting there are also `immediateLog`, `logTime` and `logProcessRun` development settings, which are described in [the source code](https://github.com/dhilt/vscroll/blob/v1.3.2/src/classes/settings.ts#L22-L52). For example, if logging affects the performance, you may disallow immediate logging by setting `immediateLog` to `false`, and force the log output by calling `Adapter.showLog()` method exactly when you need it.
+
+Below is an example of the simplest initialization log.
 
 <img width="985" alt="Screenshot 2021-09-16 at 00 25 52" src="https://user-images.githubusercontent.com/4365660/133511893-4854cf97-27e7-4657-ad7a-d00d639dd1a1.png">
 
