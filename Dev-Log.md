@@ -1,4 +1,4 @@
-Development logging is a powerful tool helping a developer to get what happens inside the lib core. To enable it, the datasource should be instantiated and the constructor parameter-object must have the `devSettings` property:
+Development logging is a powerful tool helping a developer to get what happens inside the lib core. To enable it, the datasource must have the `devSettings` property:
 
 ```js
 const datasource = new Datasource({
