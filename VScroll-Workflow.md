@@ -2,7 +2,7 @@ The VScroll Workflow is the main part of the logic across the vscroll library. I
 
 The following diagram should help to understand the implementation of the VScroll Workflow transducer.
 
-![vscroll v1 0 0 Workflow](https://user-images.githubusercontent.com/4365660/109375408-96e2b200-78cd-11eb-8f49-2fc70200119e.png)
+![vscroll v1 4 0 Workflow](https://user-images.githubusercontent.com/4365660/135699253-784468c3-2193-4e66-9800-f6a89513dbee.png)
 
 Below is the details of the VScroll Workflow Inner loop.
 
