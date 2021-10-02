@@ -6,4 +6,4 @@ The following diagram should help to understand the implementation of the VScrol
 
 Below is the details of the VScroll Workflow Inner loop.
 
-![vscroll v1 0 0 Workflow Inner Loop](https://user-images.githubusercontent.com/4365660/109375161-96491c00-78cb-11eb-929e-208a9182190e.png)
+![vscroll v1 4 0 Workflow Inner Loop](https://user-images.githubusercontent.com/4365660/135699542-30d8a661-a3e9-46ee-8867-3468823e9ecf.png)
