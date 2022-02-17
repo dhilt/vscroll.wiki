@@ -152,7 +152,7 @@ const datasource = new Datasource({
 
 ### Settings
 
-Settings are being applied during the Scroller initialization and have an impact on how the Scroller behaves. Below is the list of available settings with descriptions, defaults, types and demos.
+Along with the `get` method, Datasource implementation may include a `settings` object. Settings are being applied during the Scroller initialization and have an impact on how the Scroller behaves. Below is the list of available settings with descriptions, defaults, types and demos taken from the ngx-ui-scroll repository (which is a vscroll consumer built for Angular apps).
 
 |Name|Type|Default|Description|
 |:--|:----:|:----------:|:----------|
@@ -166,8 +166,4 @@ Settings are being applied during the Scroller initialization and have an impact
 |[sizeStrategy](https://dhilt.github.io/ngx-ui-scroll/#settings#different-item-heights)|string&nbsp;enum, 'average'&nbsp;&#124; 'frequent'&nbsp;&#124; 'constant' | 'average' | Defines how the default item size is calculated. If item has never been rendered, its size is assumed to be the default size: an average or most frequent among all items that have been rendered before, or constant. This has an impact on the process of virtualization. |
 |[windowViewport](https://dhilt.github.io/ngx-ui-scroll/#settings#window-viewport)|boolean|false| Enables "entire window scrollable" mode, when the entire window becomes the scrollable viewport. |
 
-
-
-
-
-there are two options how it can be defined: as an object literal or as an instance of the Datasource class.
+There is also `devSettings` property. The development settings are not documented. Information about it can be taken directly from [the source code](https://github.com/dhilt/vscroll/blob/main/src/classes/settings.ts). The Scroller has "debug" mode with powerful logging which can be enabled via devSettings.debug = true, see [Dev Log doc](https://github.com/dhilt/vscroll/wiki/Dev-Log).
