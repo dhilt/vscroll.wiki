@@ -1,6 +1,7 @@
 - [Overview](#overview)
 - [Definition](#definition)
 - [Get method](#get-method)
+- [Cache](#cache)
 - [Settings](#settings)
 
 ### Overview
@@ -8,8 +9,8 @@
 Datasource is the main part of the integration of the end App and the Virtual scroll engine. Can be seen as the data-fetching mechanism that the end App developer should provide when using vscroll module (directly or via consumer). Through the dependency injection the Datasource gets into the heart of the Virtual scroll engine, and the Scroller requests the Datasource each time it needs the data from the outside to render new data rows. For example, when the user scrolls, it triggers the appropriate processes inside the Virtual scroll engine, which can cause the Scroller to decide that it needs a new pack of data items. The request is achieved by calling the Datasource.get method, which works on the App side and delivers the required piece of data to the Scroller. The Scroller then processes it and updates the UI.
 
 <p align="center">
-<img src="https://user-images.githubusercontent.com/4365660/154321436-12790595-7525-4163-8809-b5c7f7577133.gif">
-<img src="https://user-images.githubusercontent.com/4365660/154430988-d1654fe4-69b6-4c07-b2ef-3a43560a9b1a.png">
+  <img src="https://user-images.githubusercontent.com/4365660/154321436-12790595-7525-4163-8809-b5c7f7577133.gif">
+  <img src="https://user-images.githubusercontent.com/4365660/154430988-d1654fe4-69b6-4c07-b2ef-3a43560a9b1a.png">
 </p>
 
 ### Definition
@@ -103,7 +104,47 @@ const datasource = new Datasource({
 });
 ```
 
-Both signatures provide asynchronisity: both success and resolve callbacks can be invoked at an uncertain moment. More samples of the `get` method implementations can be found at [ngx-ui-scroll demo page](https://dhilt.github.io/ngx-ui-scroll/#/datasource).
+Both signatures provide asynchronisity: both success and resolve callbacks can be invoked at an uncertain moment. The implementation of the `Datasource.get` method can be very complicated and multifunctional as this is the main entry point to the Scroller from the App's side. More samples of the `get` method implementations can be found at [ngx-ui-scroll demo page](https://dhilt.github.io/ngx-ui-scroll/#/datasource), including [inverted](https://dhilt.github.io/ngx-ui-scroll/#/datasource#inverted-indexes) and [pages](https://dhilt.github.io/ngx-ui-scroll/#/datasource#pages) cases. There is one case of particular interest, which is considered separately from the others in this doc: the caching datasource.
+
+### Cache
+
+The Scroller can request the same data multiple times becase it destroys the rows when they are out of view and re-creates them as they become visible again. There is currently no caching option on the Scroller's end, and if the source of data is remote, it might be very important to implement an intermediate Cache layer before the Scroller. It could be done as an HTTP Service Interceptor which is global for the all Application, but here we'll give a try the Datasource to provide necessary functionality.
+
+<p align="center">
+  <img src="https://user-images.githubusercontent.com/4365660/154504249-4284a764-42ae-40ce-b75f-75f4a659bc8b.png">
+</p>
+
+```js
+const cache = new Map();
+
+const datasource = new Datasource({
+  get: (index, count, success) => {
+    const result = [], _index = null;
+    for (let i = index; i < index + count; i++) {
+      const item = this.cache.get(i);
+      if (item) {
+        result.push(item);
+      } else {
+        _index = i;
+        break;
+      }
+    }
+    if (_index === null) {
+      // all requested data was taken from cached
+      success(result);
+      return;
+    }
+    // request missing data from remote
+    const _count = index + count - _index;
+    this.remoteDataService.request(_index, _count).then(_result => {
+      // cache received data
+      _result.forEach((item, index) => this.cache.set(_index + index, item));
+      // merge restored and requested data
+      success([...result, ..._result]);
+    });
+  }
+});
+```
 
 ### Settings
 
