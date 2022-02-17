@@ -104,7 +104,7 @@ const datasource = new Datasource({
 });
 ```
 
-Both signatures provide asynchronisity: both success and resolve callbacks can be invoked at an uncertain moment. The implementation of the `Datasource.get` method can be very complicated and multifunctional as this is the main entry point to the Scroller from the App's side. More samples of the `get` method implementations can be found at [ngx-ui-scroll demo page](https://dhilt.github.io/ngx-ui-scroll/#/datasource), including [inverted](https://dhilt.github.io/ngx-ui-scroll/#/datasource#inverted-indexes) and [pages](https://dhilt.github.io/ngx-ui-scroll/#/datasource#pages) cases. There is one case of particular interest, which is considered separately from the others in this doc: the caching datasource.
+Both signatures provide asynchronisity: both success and resolve callbacks can be invoked at an uncertain moment. The implementation of the `Datasource.get` method can be very complicated and multifunctional. More samples of the `get` method implementations can be found at [ngx-ui-scroll demo page](https://dhilt.github.io/ngx-ui-scroll/#/datasource), including [inverted](https://dhilt.github.io/ngx-ui-scroll/#/datasource#inverted-indexes) and [pages](https://dhilt.github.io/ngx-ui-scroll/#/datasource#pages) cases. And there is one case of particular interest, which is considered separately from the others in this doc: the caching datasource.
 
 ### Cache
 
@@ -114,7 +114,11 @@ The Scroller can request the same data multiple times becase it destroys the row
   <img src="https://user-images.githubusercontent.com/4365660/154504249-4284a764-42ae-40ce-b75f-75f4a659bc8b.png">
 </p>
 
+Since we are dealing with natural indexes, let Cache be a [JavaScript Map](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Map) which key is the Datasource.get `index` argument. We will ask the Cache for index-count items, and if some (or all) of them are not in the Cache, we will request them via our remote-data service. When the remote-data service responds, we'll store the result in the Cache, merge it with what we got from the Cache before the request and pass it to the Scroller via success callback.
+
 ```js
+import { remoteDataService } form "./myAPI";
+
 const cache = new Map();
 
 const datasource = new Datasource({
@@ -136,7 +140,7 @@ const datasource = new Datasource({
     }
     // request missing data from remote
     const _count = index + count - _index;
-    this.remoteDataService.request(_index, _count).then(_result => {
+    remoteDataService.request(_index, _count).then(_result => {
       // cache received data
       _result.forEach((item, index) => this.cache.set(_index + index, item));
       // merge restored and requested data
